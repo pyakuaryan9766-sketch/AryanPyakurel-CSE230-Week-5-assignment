@@ -1,0 +1,292 @@
+:root {
+  --bg-deep: #090d16;
+  --bg-card: #111827;
+  --border-line: #1f2937;
+  --text-primary: #f3f4f6;
+  --text-muted: #6b7280;
+  --color-exact: #06b6d4;
+  --color-shifted: #f59e0b;
+  --color-void: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-viewport {
+  width: 100%;
+  max-width: 480px;
+  padding: 1rem;
+}
+
+.cyber-console {
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.console-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.title-cluster h1 {
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  color: var(--color-exact);
+}
+
+.status-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-exact);
+  box-shadow: 0 0 8px var(--color-exact);
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--border-line);
+  color: var(--text-primary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  border-color: var(--color-exact);
+  color: var(--color-exact);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-deep);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-exact);
+  transition: width 0.3s ease;
+}
+
+.alert-strip {
+  background: var(--bg-deep);
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--color-exact);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+/* Board & Circular Nodes */
+.matrix-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.board-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.row-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tile-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.node-tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--border-line);
+  background: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.node-tile.filled {
+  border-color: #4b5563;
+}
+
+.node-tile.active-cursor {
+  border-color: var(--color-exact);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+.node-tile.exact {
+  background: var(--color-exact);
+  border-color: var(--color-exact);
+  color: #041e24;
+}
+
+.node-tile.shifted {
+  background: var(--color-shifted);
+  border-color: var(--color-shifted);
+  color: #271702;
+}
+
+.node-tile.void {
+  background: var(--color-void);
+  border-color: var(--color-void);
+  color: var(--text-muted);
+}
+
+/* Keypad */
+.keypad-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.keypad-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.pad-btn {
+  flex: 1;
+  max-width: 38px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+  background: #1a2234;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pad-btn:hover:not(:disabled) {
+  background: #26314a;
+}
+
+.pad-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pad-btn.exact {
+  background: var(--color-exact);
+  border-color: var(--color-exact);
+  color: #041e24;
+}
+
+.pad-btn.shifted {
+  background: var(--color-shifted);
+  border-color: var(--color-shifted);
+  color: #271702;
+}
+
+.pad-btn.void {
+  background: #0d131f;
+  color: var(--text-muted);
+}
+
+.pad-btn.erase-btn {
+  max-width: 60px;
+  background: #2d1b24;
+  color: #fda4af;
+}
+
+.pad-btn.submit-btn {
+  max-width: 100%;
+  margin-top: 0.25rem;
+  background: rgba(6, 182, 212, 0.15);
+  border-color: var(--color-exact);
+  color: var(--color-exact);
+  letter-spacing: 0.1em;
+}
+
+.pad-btn.submit-btn:hover:not(:disabled) {
+  background: var(--color-exact);
+  color: #041e24;
+}
+
+/* Result Dock Banner */
+.dock-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-line);
+}
+
+.dock-banner.win-theme {
+  border-color: var(--color-exact);
+}
+
+.dock-banner.loss-theme {
+  border-color: var(--color-shifted);
+}
+
+.banner-tag {
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: var(--color-exact);
+}
+
+.loss-theme .banner-tag {
+  color: var(--color-shifted);
+}
+
+.banner-info p {
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.replay-btn {
+  background: var(--color-exact);
+  color: #041e24;
+  border: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.75rem;
+  cursor: pointer;
+} 
